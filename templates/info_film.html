@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }}</title>    
+</head>
+<body>
+
+{% for movie in movie  %}    
+<div class="container">
+    <div class="poster">
+        <img src="{{ movie.cover_image.url }}" alt="{{ movie.title }}">
+        <span class="premiere">Премьера</span>
+    </div>
+
+    <div class="movie-info">
+        <h1>{{ movie.title }}</h1>
+
+        <div class="date-buttons">
+            <button class="active">Сегодня</button>
+            <button>Завтра</button>
+            <button>Выбрать день ▼</button>
+        </div>
+
+        <div class="sessions">
+            {% for session in movie.movies_sesion.all %}
+                <div class="session">
+                    <p class="nafam">{{ session.show_time|date:"H:i" }}</p>
+                    <span>2D</span>
+                    <small>{{ session.hole.name }}</small>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if movie.muvi_t %}
+        <div class="trailer">
+            <video controls>
+                <source src="{{ movie.muvi_t.file.url }}" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+        </div>
+        {% endif %}
+
+        <div class="details">
+            <p><strong>Хронометраж:</strong> {{ movie.duration }} мин.</p>
+            <p><strong>Страна:</strong> {{ movie.coutry }}</p>
+            <p><strong>Год:</strong> {{ movie.release_year }}</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+{% endfor %}
+{% endblock content %}

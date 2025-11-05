@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    {% for m in movie %}
+    <div class="movie-card">
+        <a href="{% url 'info_film' %}">
+            <img src="{{ m.cover_image.url }}" alt="{{ m.title }}">
+        </a>
+        <div class="movie-info">
+            <h2>{{ m.title }}</h2>
+            <p>{{ m.description }}</p>
+            <p><span class="highlight">Длительность:</span> {{ m.duration }}</p>
+            <p><span class="highlight">Страна:</span> {{ m.country }}</p>
+            <p><span class="highlight">Режиссёр:</span> {{ m.director }}</p>
+            <p><span class="highlight">Жанр:</span> {{ m.genre }}</p>
+            <p><span class="highlight">Год:</span> {{ m.release_year }}</p>
+            <p><span class="highlight">Актёры:</span> {{ m.actors }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock content %}
+
+
+
+
+
